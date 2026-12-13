@@ -9,6 +9,7 @@ README.md
 .cache/
 #/.local/share/
 #!/.local/share/applications/
+.local/share/applications/mimeinfo.cache
 #!/.local/share/themes/
 #/.local/state/
 #!/.local/state/vim/
