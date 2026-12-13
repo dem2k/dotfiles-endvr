@@ -31,9 +31,9 @@ echo "."
 if [ -d "$BACKUP_DIR" ]; then
     echo "Backup-Verzeichnis gefunden. Starte Backup..."
     restic unlock --repo "$BACKUP_DIR" --insecure-no-password --verbose 
-    restic --repo "$BACKUP_DIR" --insecure-no-password --verbose backup ~ --skip-if-unchanged --exclude-caches --exclude-file="$EXCLUDE_FILE"
+    restic --repo "$BACKUP_DIR" --insecure-no-password --verbose backup ~ --skip-if-unchanged --exclude-caches --exclude-file="$EXCLUDE_FILE" --exclude-if-present .nobackup
     echo "."
-    restic --repo "$BACKUP_DIR" --insecure-no-password --verbose backup /etc --skip-if-unchanged --exclude-caches --exclude-file="$EXCLUDE_FILE"
+    restic --repo "$BACKUP_DIR" --insecure-no-password --verbose backup /etc --skip-if-unchanged --exclude-caches --exclude-file="$EXCLUDE_FILE" --exclude-if-present .nobackup
     echo "."
     echo "Backup abgeschlossen."
     echo "."
@@ -45,3 +45,4 @@ else
     echo "Fehler: Das Backup-Verzeichnis '$BACKUP_DIR' wurde nicht gefunden."
     exit 1
 fi
+

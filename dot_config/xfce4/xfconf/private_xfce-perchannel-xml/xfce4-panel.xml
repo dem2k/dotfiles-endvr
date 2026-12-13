@@ -58,6 +58,7 @@
     <property name="plugin-6" type="string" value="systray">
       <property name="square-icons" type="bool" value="true"/>
       <property name="known-legacy-items" type="array">
+        <value type="string" value="funknetzwerkverbindung mit »r2d2link« ist aktiv: r2d2link (75%)"/>
         <value type="string" value="funknetzwerkverbindung mit »r2d2link« ist aktiv: r2d2link (84%)"/>
         <value type="string" value="funknetzwerkverbindung mit »r2d2link« ist aktiv: r2d2link (74%)"/>
         <value type="string" value="funknetzwerkverbindung mit »r2d2link« ist aktiv: r2d2link (83%)"/>
@@ -72,6 +73,7 @@
         <value type="string" value="xfce4-power-manager"/>
       </property>
       <property name="known-items" type="array">
+        <value type="string" value="Zerobyte_status_icon_1"/>
         <value type="string" value="open-whispr_status_icon_1"/>
         <value type="string" value="CopyQ_copyq"/>
         <value type="string" value="flameshot"/>
@@ -150,7 +152,7 @@
       </property>
       <property name="msl" type="int" value="98"/>
       <property name="timezone" type="string" value="Europe/Berlin"/>
-      <property name="offset" type="string" value="+02:00"/>
+      <property name="offset" type="string" value="+01:00"/>
       <property name="cache-max-age" type="int" value="172800"/>
       <property name="power-saving" type="bool" value="true"/>
       <property name="units" type="empty">
@@ -196,16 +198,16 @@
       <property name="show-command-settings" type="bool" value="false"/>
       <property name="launcher-show-name" type="bool" value="true"/>
       <property name="recent" type="array">
+        <value type="string" value="virt-manager.desktop"/>
+        <value type="string" value="openwhispr.desktop"/>
         <value type="string" value="jdownloader.desktop"/>
         <value type="string" value="doublecmd.desktop"/>
+        <value type="string" value="restic-browser.desktop"/>
+        <value type="string" value="com.github.hluk.copyq.desktop"/>
+        <value type="string" value="google-chrome.desktop"/>
         <value type="string" value="scan-to-paperless.desktop"/>
         <value type="string" value="libreoffice-writer.desktop"/>
         <value type="string" value="xfce4-mime-settings.desktop"/>
-        <value type="string" value="openwhispr.desktop"/>
-        <value type="string" value="org.gnome.SimpleScan.desktop"/>
-        <value type="string" value="io.github.cboxdoerfer.FSearch.desktop"/>
-        <value type="string" value="google-chrome.desktop"/>
-        <value type="string" value="galculator.desktop"/>
       </property>
       <property name="menu-opacity" type="int" value="100"/>
       <property name="category-icon-size" type="int" value="3"/>

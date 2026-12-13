@@ -74,6 +74,26 @@
 	  '(read-only t cursor-intangible t face minibuffer-prompt))
 (add-hook 'minibuffer-setup-hook #'cursor-intangible-mode)
 
+;; `package-selected-packages' aus den use-package-Formen ableiten.
+;;
+;; WOFÜR: `package-autoremove' (und `package-install-selected-packages') richten
+;; sich nach dieser Liste. Sie soll genau die Pakete enthalten, die in diesem
+;; File per `use-package' mit :ensure angefordert werden. Pakete, die hier
+;; entfernt wurden, gelten dann als unbenutzt und `package-autoremove' räumt sie
+;; (samt nur dafür installierter Abhängigkeiten) weg. :ensure nil und :disabled
+;; zählen nicht.
+;;
+;; WARUM: custom.el ist bewusst abgeschaltet (wird nicht geladen), die Liste
+;; wäre zur Laufzeit also leer und `package-autoremove' würde ALLE Pakete zum
+;; Löschen vorschlagen. Statt sie in custom.el zu pflegen, ist config.el die
+;; einzige Quelle. Muss vor dem ersten `use-package' stehen.
+(setq package-selected-packages nil)
+(advice-add 'use-package-ensure-elpa :before
+            (lambda (name args &rest _)
+              (dolist (a args)
+                (let ((p (cond ((eq a t) name) ((consp a) (car a)) (t a))))
+                  (when p (add-to-list 'package-selected-packages p))))))
+
 (use-package emacs
   :init
   (setq modus-themes-paren-match '(bold intense)
@@ -127,6 +147,10 @@
 (use-package wgrep)
 (use-package buffer-move)
 (use-package git-timemachine)
+;; systemd.el liest *-directives.txt zur Compile-Zeit per `load-file-name'
+;; (nil im async native-comp Prozess -> relativer Pfad gegen cwd -> Fehler).
+;; Das .elc (Byte-Code) reicht; kein JIT-.eln dafür bauen.
+(add-to-list 'native-comp-jit-compilation-deny-list "/systemd[^/]*/systemd\\.el\\'")
 (use-package systemd)
 
 (use-package dashboard

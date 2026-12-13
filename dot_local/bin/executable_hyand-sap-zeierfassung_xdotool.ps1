@@ -38,7 +38,8 @@ if ($fileExtension -eq ".xls" -or $fileExtension -eq ".xlsx") {
     exit 1
 }
 
-xdg-open "$(pass MY_SAPBYD_URL)" | Out-Null
+# xdg-open "$(pass MY_SAPBYD_URL)" | Out-Null
+write-host "`n $(pass MY_SAPBYD_URL) `n"
 Write-Host "Zeiterfassung im Browser geöffnet?"
 Pause
 
@@ -93,7 +94,7 @@ $processedData | Group-Object -Property Datum | ForEach-Object {
         if($choise -eq "" -or $choise -ieq "j"){
             @"
 # zeiterfass. hinzufügen klicken
-search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 265 900   click 1 sleep 2
+search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 265 905   click 1 sleep 2
 # Datum eintragen (experimentel!)
 #key  --delay 50 Tab
 #key  --delay 50 $dayInfo.Datum
@@ -111,10 +112,10 @@ sleep 1.5
 key  --delay 50 Return
 sleep 1
 # arbeitsbeschreibung feld klicken
-search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 900 1400  click 1 sleep 2
+search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 900 1400  click 1 sleep 1
 type "Ticketbearbeitung und Fehlerbehebung."
 # ok button klicken
-search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 2145 1665 click 1 sleep 2
+search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 2145 1650 click 1 sleep 1
 "@ | xdotool -
         }
 
@@ -163,7 +164,7 @@ type --delay 50 $($_.Von)
 key  --delay 50 Tab
 type --delay 50 $($_.Bis)
 # sleep 1
-search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 2145 1665 click 1 sleep 1
+search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --window %1 2145 1650 click 1 sleep 1
 "@ | xdotool -            
         }
     }
@@ -175,7 +176,7 @@ search --name "SAP Business ByDesign" windowactivate sleep 0.1 mousemove --windo
         if($choise -eq "" -or $choise -ieq "j"){
             $countNextDay = if ($dayInfo.Tag -eq "Fr") { 3 } else { 1 }
             while($countNextDay -gt 0) {
-                xdotool search --name "SAP Business ByDesign" windowactivate mousemove --window %1 1350 895 sleep 1 click 1
+                xdotool search --name "SAP Business ByDesign" windowactivate mousemove --window %1 1365 905 sleep 1 click 1
                 $countNextDay-=1
             }
         }

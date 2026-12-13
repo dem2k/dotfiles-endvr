@@ -1,4 +1,4 @@
-;;; isearch+.el --- Extensions to `isearch.el' (incremental search).
+;;; isearch+.el --- Extensions to `isearch.el' (incremental search).  -*- lexical-binding: nil -*-
 ;;
 ;; Filename: isearch+.el
 ;; Description: Extensions to `isearch.el' (incremental search).

@@ -37,9 +37,12 @@
 ;;; Features, warnings, and errors
 
 ;; Disable warnings from the legacy advice API. They aren't useful.
-(setq ad-redefinition-action 'accept)
+;; (setq ad-redefinition-action 'accept)
 
-(setq warning-suppress-types '((lexical-binding)))
+;; Missing lexical-binding cookie in old packages (Emacs 30+). braucht man nur
+;; wenn keine .elc dateien precompiled wurden. die warnung wird nur beim laden
+;; einer .el datei ausgegeben oder einmalig beim kompilieren
+;;(add-to-list 'warning-suppress-types '(files missing-lexbind-cookie))
 
 ;; Some features that are not represented as packages can be found in
 ;; `features', but this can be inconsistent. The following enforce consistency:

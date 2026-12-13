@@ -1,9 +1,3 @@
-$HOME/.jd/
-$HOME/.cache/
-$HOME/.cargo/
-$HOME/.pub-cache/
-$HOME/.antigravity/
-$HOME/.java/
 $HOME/.emacs.d/eln-cache/
 $HOME/.emacs.d/elpa/
 $HOME/.emacs.d/autosave/
@@ -11,15 +5,6 @@ $HOME/.emacs.d/#*#
 $HOME/.config/google-chrome/
 $HOME/.config/JetBrains/
 $HOME/.config/Antigravity/
-$HOME/.local/share/JetBrains/
-$HOME/.local/share/containers/
-$HOME/.local/share/Trash/
-$HOME/.local/share/chezmoi/
-$HOME/.local/share/nvim/
-$HOME/.local/state/
-$HOME/.local/vm-images/
-$HOME/.m2/
-$HOME/.vm-images/
 $HOME/**/node_modules/
 $HOME/xx-tmp/
 $HOME/Downloads/**/*.mkv
@@ -32,7 +17,6 @@ $HOME/Downloads/**/*.raw.xz
 $HOME/Downloads/**/*.qcow*
 $HOME/VirtualBox/
 $HOME/IdeaProjects/**/*.iso
-/etc/libvirt/
 $HOME/Projekte/**/*.iso
 $HOME/Projekte/archiso-live-usb/work/
 $HOME/Projekte/archiso-live-usb/out/
